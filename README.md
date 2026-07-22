@@ -1,59 +1,327 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Fashion Inventory API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Project Description
 
-## About Laravel
+Fashion Inventory API is a Laravel Backend API designed for managing a women's fashion store inventory.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The system allows administrators to manage categories, suppliers, customers, products, and customer orders. It also provides inventory tracking, automatic discount calculation, stock management, dashboard statistics, and business reports.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technologies Used
 
-## Learning Laravel
+- Laravel
+- PHP
+- MySQL
+- Laravel Passport
+- Postman
+- Git & GitHub
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Main Features
 
-## Laravel Sponsors
+### Authentication
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Register
+- Login
+- Logout
+- User Profile
+- Token Authentication
 
-### Premium Partners
+### Categories
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Create Category
+- Update Category
+- Delete Category
+- View Categories
+- View Category Products
 
-## Contributing
+### Suppliers
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Create Supplier
+- Update Supplier
+- Delete Supplier
+- View Suppliers
+- View Supplier Products
 
-## Code of Conduct
+### Customers
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Create Customer
+- Update Customer
+- Delete Customer
+- View Customers
+- Customer Order History
 
-## Security Vulnerabilities
+### Products
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Product CRUD
+- Search Products
+- Filter Products
+- Automatic Final Price Calculation
+- Discount Management
+- Low Stock Detection
+- Out of Stock Detection
 
-## License
+### Orders
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Create Orders
+- Calculate Item Subtotal
+- Calculate Total Amount
+- Reduce Product Quantity
+- Prevent Ordering More Than Available Stock
+
+### Dashboard
+
+- Total Products
+- Total Categories
+- Total Suppliers
+- Total Customers
+- Total Orders
+- Total Revenue
+- Low Stock Products
+- Out of Stock Products
+
+### Reports
+
+- Low Stock Report
+- Out of Stock Report
+- Discounted Products Report
+- Revenue Report
+- Best Selling Products Report
+
+---
+
+# Database Tables
+
+- users
+- categories
+- suppliers
+- customers
+- products
+- orders
+- order_items
+
+---
+
+# API Endpoints
+
+## Authentication
+
+| Method | Endpoint |
+|---------|----------|
+| POST | /api/register |
+| POST | /api/login |
+| GET | /api/profile |
+| POST | /api/logout |
+
+---
+
+## Categories
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/categories |
+| GET | /api/categories/{id} |
+| POST | /api/categories |
+| PUT | /api/categories/{id} |
+| DELETE | /api/categories/{id} |
+| GET | /api/categories/{id}/products |
+
+---
+
+## Suppliers
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/suppliers |
+| GET | /api/suppliers/{id} |
+| POST | /api/suppliers |
+| PUT | /api/suppliers/{id} |
+| DELETE | /api/suppliers/{id} |
+| GET | /api/suppliers/{id}/products |
+
+---
+
+## Customers
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/customers |
+| GET | /api/customers/{id} |
+| POST | /api/customers |
+| PUT | /api/customers/{id} |
+| DELETE | /api/customers/{id} |
+| GET | /api/customers/{id}/orders |
+
+---
+
+## Products
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/products |
+| GET | /api/products/{id} |
+| POST | /api/products |
+| PUT | /api/products/{id} |
+| DELETE | /api/products/{id} |
+| GET | /api/products/low-stock |
+| GET | /api/products/out-of-stock |
+| GET | /api/products/discounted |
+
+---
+
+## Orders
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/orders |
+| GET | /api/orders/{id} |
+| POST | /api/orders |
+| DELETE | /api/orders/{id} |
+
+---
+
+## Dashboard
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/dashboard |
+
+---
+
+## Reports
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/reports/low-stock |
+| GET | /api/reports/out-of-stock |
+| GET | /api/reports/discounted-products |
+| GET | /api/reports/orders |
+| GET | /api/reports/revenue |
+| GET | /api/reports/best-selling-products |
+
+---
+
+# Installation
+
+Clone the repository
+
+```bash
+git https://github.com/ardaayman688-cmyk/fashion-inventory-api.git
+```
+
+Install dependencies
+
+```bash
+composer install
+```
+
+Copy environment file
+
+```bash
+cp .env.example .env
+```
+
+Generate application key
+
+```bash
+php artisan key:generate
+```
+
+Configure the database inside the `.env` file.
+
+Run migrations
+
+```bash
+php artisan migrate
+```
+
+Install Passport
+
+```bash
+php artisan passport:install
+```
+
+Run the project
+
+```bash
+php artisan serve
+```
+
+---
+
+# Example Product Request
+
+```json
+{
+    "name": {
+        "ar": "فستان صيفي",
+        "en": "Summer Dress"
+    },
+    "description": {
+        "ar": "فستان نسائي قطن",
+        "en": "Women's cotton dress"
+    },
+    "sku": "DRESS-001",
+    "price": 120,
+    "discount": 20,
+    "cost_price": 70,
+    "quantity": 30,
+    "low_stock_quantity": 5,
+    "status": "active",
+    "category_id": 1,
+    "supplier_id": 1
+}
+```
+
+---
+
+# Example Order Request
+
+```json
+{
+    "customer_id": 1,
+    "payment_status": "paid",
+    "order_status": "completed",
+    "order_date": "2026-07-22",
+    "notes": "Customer purchased women's fashion products",
+    "items": [
+        {
+            "product_id": 1,
+            "quantity": 2
+        }
+    ]
+}
+```
+
+---
+
+# Business Logic
+
+- Automatically calculate the final product price.
+- Reduce product quantity after a successful order.
+- Prevent orders when stock is insufficient.
+- Detect low-stock products.
+- Detect out-of-stock products.
+- Calculate order subtotal and total amount automatically.
+
+---
+
+# HTTP Status Codes
+
+- 200 OK
+- 201 Created
+- 204 No Content
+- 400 Bad Request
+- 401 Unauthorized
+- 403 Forbidden
+- 404 Not Found
+- 422 Validation Error
+- 500 Internal Server Error
+
+---
+
+# Author
+
+**AymanAlaadenArda**
